@@ -1,0 +1,4 @@
+Sitemap: https://junka.net/sitemap.xml
+Sitemap: https://junka.net/blog/sitemap.xml
+Sitemap: https://junka.net/tech/sitemap.xml
+Sitemap: https://junka.net/games/sitemap.xml

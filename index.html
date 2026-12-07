@@ -172,12 +172,18 @@
         left: 0;
         display: block;
         overflow: hidden;
+        border: 3px solid #fff;
         border-radius: 50%;
+        box-shadow: 0 3px 7px rgba(0, 0, 0, 50%);
         cursor: grab;
         pointer-events: auto;
         touch-action: none;
         user-select: none;
         will-change: transform;
+      }
+
+      .floating-link:hover {
+        opacity: 1 !important;
       }
 
       .floating-link:active {
@@ -202,7 +208,7 @@
     </style>
     <script src="/assets/js/floating-link.js"></script>
     <script>
-      const floatingLinks = [{"imageSrc":"/assets/images/links_tech.png","alt":"なんでもやりたい","href":"/tech"},{"imageSrc":"/assets/images/links_games.png","alt":"2コン","href":"/games"},{"imageSrc":"/assets/images/links_pon.png","alt":"ぐるぐるポン","href":"/pon","target":"_blank"}];
+      const floatingLinks = [{"imageSrc":"/assets/images/avatar_bg.png","alt":"Blog｜順加の巣","href":"/blog"},{"imageSrc":"/assets/images/links_tech.png","alt":"なんでもやりたい","href":"/tech"},{"imageSrc":"/assets/images/links_games.png","alt":"2コン","href":"/games"},{"imageSrc":"/assets/images/links_pon.png","alt":"ぐるぐるポン","href":"/pon","target":"_blank"}];
       new FloatingLinkWidget({ links: floatingLinks, size: 88 });
     </script>
 

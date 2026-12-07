@@ -3,8 +3,7 @@
 
   const EDGE_GAP = 12;
   const MAX_THROW_SPEED = 1100;
-  const CRUISING_SPEED = 140;
-  const FAST_SPEED_DECELERATION = 850;
+  const WALL_BOUNCE_DAMPING = 0.68;
   const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
 
   function createBodies(count, size) {
@@ -143,21 +142,19 @@
         const drift = time * 0.0008 + index * 2.17;
         body.vx += Math.sin(drift) * 2.4 * dt;
         body.vy += Math.cos(drift * 0.86) * 2 * dt;
-        const speed = Math.hypot(body.vx, body.vy);
-        if (speed > CRUISING_SPEED) {
-          const nextSpeed = Math.max(CRUISING_SPEED, speed - FAST_SPEED_DECELERATION * dt);
-          body.vx *= nextSpeed / speed;
-          body.vy *= nextSpeed / speed;
-        }
         body.x += body.vx * dt;
         body.y += body.vy * dt;
         if (body.x <= EDGE_GAP || body.x >= maxX) {
           body.x = clamp(body.x, EDGE_GAP, maxX);
-          body.vx = Math.abs(body.vx) * (body.x <= EDGE_GAP ? 0.94 : -0.94);
+          body.vx =
+            Math.abs(body.vx) *
+            (body.x <= EDGE_GAP ? WALL_BOUNCE_DAMPING : -WALL_BOUNCE_DAMPING);
         }
         if (body.y <= EDGE_GAP || body.y >= maxY) {
           body.y = clamp(body.y, EDGE_GAP, maxY);
-          body.vy = Math.abs(body.vy) * (body.y <= EDGE_GAP ? 0.94 : -0.94);
+          body.vy =
+            Math.abs(body.vy) *
+            (body.y <= EDGE_GAP ? WALL_BOUNCE_DAMPING : -WALL_BOUNCE_DAMPING);
         }
       });
 
@@ -214,4 +211,3 @@
 
   window.FloatingLinkWidget = FloatingLinkWidget;
 })();
-

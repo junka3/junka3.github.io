@@ -158,7 +158,6 @@
 
                   
     <style>
-      /* Floating Link Widget */
       .floating-link-layer {
         position: fixed;
         inset: 0;
@@ -181,8 +180,10 @@
         will-change: transform;
       }
 
-      .floating-link:active {
-        cursor: grabbing;
+      @media (active: active) {
+        .floating-link:active {
+          cursor: grabbing;
+        }
       }
 
       .floating-link:focus-visible {

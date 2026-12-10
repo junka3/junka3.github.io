@@ -52,7 +52,24 @@
       this.animate = this.animate.bind(this);
       this.frameId = requestAnimationFrame(this.animate);
     }
-
+async checkNewBadge(feedUrl, anchor, threshold) {
+  try {
+    const response = await fetch(feedUrl, { cache: "no-store" });
+    if (!response.ok) return;
+    const xml = new DOMParser().parseFromString(await response.text(), "application/xml");
+    if (xml.getElementsByTagName("parsererror").length > 0) return;
+    const updated = xml.getElementsByTagNameNS("http://www.w3.org/2005/Atom", "updated")[0]?.textContent;
+    if (!updated) return;
+    const age = Date.now() - new Date(updated).getTime();
+    if (age < 0 || age > threshold * 24 * 60 * 60 * 1000) return;
+    const badge = document.createElement("span");
+    badge.className = "floating-link-new";
+    badge.textContent = "NEW";
+    anchor.appendChild(badge);
+  } catch (error) {
+    // 取得に失敗したらバッジを出さないだけにする
+  }
+}
     createLinks() {
       this.links.forEach((link, index) => {
         const anchor = document.createElement("a");
@@ -68,6 +85,8 @@
         image.alt = link.alt || "";
         image.draggable = false;
         anchor.appendChild(image);
+
+        if (link.feed) this.checkNewBadge(link.feed, anchor, link.threshold_days);
 
         anchor.addEventListener("dragstart", (event) => event.preventDefault());
         anchor.addEventListener("click", (event) => {

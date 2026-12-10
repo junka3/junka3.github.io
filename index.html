@@ -171,7 +171,6 @@
         top: 0;
         left: 0;
         display: block;
-        overflow: hidden;
         border: 3px solid #fff;
         border-radius: 50%;
         box-shadow: 0 3px 7px rgba(0, 0, 0, 50%);
@@ -198,6 +197,7 @@
       .floating-link img {
         width: 100%;
         height: 100%;
+        border-radius: 50%;
         object-fit: cover;
         pointer-events: none;
       }
@@ -205,10 +205,24 @@
       .floating-link:first-child img {
         image-rendering: pixelated;
       }
+
+      .floating-link-new {
+          position: absolute;
+          top: -4px;
+          right: -4px;
+          padding: 2px 6px;
+          border-radius: 999px;
+          background: #e53935;
+          color: #fff;
+          font-size: 10px;
+          font-weight: bold;
+          line-height: 1.4;
+          pointer-events: none;
+      }
     </style>
     <script src="/assets/js/floating-link.js"></script>
     <script>
-      const floatingLinks = [{"imageSrc":"/assets/images/avatar_bg.png","alt":"Blog｜順加の巣","href":"/blog"},{"imageSrc":"/assets/images/links_tech.png","alt":"なんでもやりたい","href":"/tech"},{"imageSrc":"/assets/images/links_games.png","alt":"2コン","href":"/games"},{"imageSrc":"/assets/images/links_pon.png","alt":"ぐるぐるポン","href":"/pon","target":"_blank"}];
+      const floatingLinks = [{"imageSrc":"/assets/images/avatar_bg.png","alt":"Blog｜順加の巣","href":"/blog","feed":"/blog/atom.xml","threshold_days":7},{"imageSrc":"/assets/images/links_tech.png","alt":"なんでもやりたい","href":"/tech","feed":"/tech/atom.xml","threshold_days":3},{"imageSrc":"/assets/images/links_games.png","alt":"2コン","href":"/games","feed":"/game/satom.xml","threshold_days":7},{"imageSrc":"/assets/images/links_pon.png","alt":"ぐるぐるポン","href":"/pon","target":"_blank"}];
       new FloatingLinkWidget({ links: floatingLinks, size: 88 });
     </script>
 

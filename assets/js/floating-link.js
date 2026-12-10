@@ -58,9 +58,9 @@ async checkNewBadge(feedUrl, anchor, threshold) {
     if (!response.ok) return;
     const xml = new DOMParser().parseFromString(await response.text(), "application/xml");
     if (xml.getElementsByTagName("parsererror").length > 0) return;
-    const updated = xml.getElementsByTagNameNS("http://www.w3.org/2005/Atom", "updated")[0]?.textContent;
-    if (!updated) return;
-    const age = Date.now() - new Date(updated).getTime();
+    const published = xml.getElementsByTagNameNS("http://www.w3.org/2005/Atom", "published")[0]?.textContent;
+    if (!published) return;
+    const age = Date.now() - new Date(published).getTime();
     if (age < 0 || age > threshold * 24 * 60 * 60 * 1000) return;
     const badge = document.createElement("span");
     badge.className = "floating-link-new";
